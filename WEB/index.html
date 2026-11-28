@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTTO'S BENCH — Shoe Repair, Key Cutting &amp; Zipper Bench | 908 NE Alberta St</title>
+  <meta name="description" content="A one-room shoe repair shop that will resole your father's boots, cut you a key while you wait, and fix the zipper on a suitcase you were about to throw out." />
+  <meta property="og:title" content="OTTO'S BENCH — 908 NE Alberta St, Portland OR" />
+  <meta property="og:description" content="Shoe repair, key cutting, and luggage zipper replacement in Portland. Tue–Sat, 7:52 AM until the last ticket is done." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5EFE4; --paper-deep: #EAE1D0; --card: #FBF7EF; --board: #221D1A;
+      --ink: #1E1916; --muted: #5B5048; --oxblood: #631B1C; --oxblood-dark: #451112;
+      --brass: #B38126; --brass-light: #DFBA74; --rule: rgba(30, 25, 22, 0.16);
+      --display: "Bricolage Grotesque", sans-serif; --body: "Inter", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--ink);
+      background: radial-gradient(ellipse 90% 45% at 50% -5%, rgba(255, 252, 240, 0.9), transparent 70%), var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .brand { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+    p { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--oxblood); outline-offset: 3px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .section { padding: 64px 0; border-top: 1px solid var(--rule); }
+    .kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 10px; }
+    .section-title { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px;
+      border-radius: 3px; font-family: var(--body); font-size: 0.94rem; font-weight: 600; text-decoration: none;
+      white-space: nowrap; cursor: pointer; border: 1.5px solid var(--ink);
+      transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--oxblood); border-color: var(--oxblood); color: #FBF7EF; }
+    .btn-primary:hover { background: var(--oxblood-dark); border-color: var(--oxblood-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--paper-deep); }
+    .btn-full { width: 100%; }
+
+    /* 1. Sticky Nav */
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(245, 239, 228, 0.95); backdrop-filter: blur(6px); border-bottom: 1.5px solid var(--ink); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
+    .brand { font-size: 1.2rem; font-weight: 800; text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; flex-shrink: 0; }
+    .nav-links { display: none; gap: 24px; }
+    .nav-links a { text-decoration: none; font-size: 0.93rem; font-weight: 500; white-space: nowrap; padding: 6px 0; border-bottom: 1.5px solid transparent; }
+    .nav-links a:hover { border-bottom-color: var(--oxblood); }
+    .nav-actions { display: none; align-items: center; gap: 16px; flex-shrink: 0; }
+    .nav-phone { font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+      background: transparent; border: 1.5px solid var(--ink); border-radius: 3px; color: var(--ink); cursor: pointer;
+    }
+    .mobile-drawer { display: none; flex-direction: column; gap: 8px; padding: 14px 20px 20px; border-top: 1px solid var(--rule); background: var(--paper); }
+    .mobile-drawer.is-open { display: flex; }
+    .mobile-drawer a { padding: 10px 0; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--rule); }
+    .mobile-drawer .btn { margin-top: 8px; width: 100%; }
+
+    /* 2. Hero & 3. Trust Strip */
+    .hero { padding: 48px 0 56px; border-top: 0; }
+    .hero-grid { display: grid; gap: 36px; align-items: center; }
+    .hero-title { font-size: clamp(2.35rem, 5.2vw, 4rem); font-weight: 800; margin-bottom: 18px; }
+    .hero-sub { font-size: 1.12rem; color: var(--muted); max-width: 54ch; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .hero-note { font-size: 0.88rem; color: var(--muted); }
+    .spike-stage { background: var(--paper-deep); border: 1.5px solid var(--ink); border-radius: 4px; padding: 20px; box-shadow: 5px 5px 0 rgba(30, 25, 22, 0.12); }
+    .spike-svg { display: block; width: 100%; height: auto; }
+    .spike-caption { margin-top: 10px; font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; border-top: 1px dashed var(--rule); padding-top: 8px; }
+    .trust-strip { background: var(--oxblood); color: #FBF7EF; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 22px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .trust-val { font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: var(--brass-light); }
+    .trust-lbl { font-size: 0.86rem; color: rgba(251, 247, 239, 0.88); }
+
+    /* 4. Services Menu */
+    .board {
+      position: relative; background: radial-gradient(circle at 25% 15%, #2D2622, var(--board) 72%);
+      color: #F5EFE4; border: 3px solid #3C322C; border-radius: 4px; padding: 28px 22px;
+      box-shadow: 6px 6px 0 rgba(30, 25, 22, 0.16);
+    }
+    .board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed rgba(245, 239, 228, 0.28); }
+    .board-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: #FBF7EF; }
+    .board-sub { font-size: 0.88rem; color: var(--brass-light); }
+    .menu-list { list-style: none; margin: 0; padding: 0; }
+    .menu-item { padding: 14px 0; border-bottom: 1px solid rgba(245, 239, 228, 0.1); }
+    .menu-item:last-child { border-bottom: 0; }
+    .menu-row { display: flex; align-items: baseline; gap: 10px; }
+    .menu-name { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+    .menu-dots { flex: 1; border-bottom: 2px dotted rgba(245, 239, 228, 0.32); min-width: 18px; }
+    .menu-price { font-family: var(--display); font-size: 1.2rem; font-weight: 700; color: var(--brass-light); }
+    .menu-meta { font-size: 0.9rem; color: rgba(245, 239, 228, 0.82); margin-top: 4px; }
+    .menu-turn { color: var(--brass-light); font-weight: 600; }
+    .chip-picker { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(245, 239, 228, 0.26); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .chip {
+      min-height: 40px; padding: 7px 14px; border: 1px solid rgba(245, 239, 228, 0.35); border-radius: 3px;
+      background: rgba(255, 255, 255, 0.04); color: #F5EFE4; font-family: var(--body); font-size: 0.88rem; font-weight: 500; cursor: pointer;
+    }
+    .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass-light); color: #1A1410; font-weight: 600; }
+    .chip-summary { font-size: 0.95rem; font-weight: 600; color: var(--brass-light); }
+    .board-foot { margin-top: 14px; font-size: 0.88rem; color: rgba(245, 239, 228, 0.78); }
+
+    /* 5-7. Steps, Why Cards, Owner Story */
+    .steps-grid, .why-grid { display: grid; gap: 18px; margin-top: 24px; }
+    .step-card, .why-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; padding: 22px; }
+    .step-num { font-family: var(--display); font-size: 0.95rem; font-weight: 800; color: var(--oxblood); margin-bottom: 6px; }
+    .step-card h3, .why-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .why-card p, .step-card p { color: var(--muted); font-size: 0.96rem; }
+    .why-card.refusal { background: var(--paper-deep); border-style: dashed; }
+    .story-box { display: grid; gap: 24px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; padding: 28px; box-shadow: 5px 5px 0 rgba(99, 27, 28, 0.14); }
+    .story-quote { font-size: 1.08rem; line-height: 1.7; max-width: 64ch; }
+    .story-sign { margin-top: 14px; font-family: var(--display); font-weight: 700; color: var(--oxblood); }
+    .story-side { border-top: 1px dashed var(--rule); padding-top: 16px; font-size: 0.92rem; color: var(--muted); }
+
+    /* 8-9. Hours Table & FAQ */
+    .table-wrap { overflow-x: auto; margin-top: 20px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+    th { font-family: var(--display); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--paper-deep); }
+    tr:last-child td { border-bottom: 0; }
+    .callout-row { display: grid; gap: 14px; margin-top: 18px; }
+    .rule-note { padding: 16px 18px; background: var(--paper-deep); border: 1.5px solid var(--ink); border-radius: 3px; font-size: 0.94rem; }
+    .rule-note strong { color: var(--oxblood); }
+    .faq-list { margin-top: 22px; border-top: 1.5px solid var(--ink); }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px;
+      background: transparent; border: 0; text-align: left; font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .faq-icon { font-size: 1.25rem; color: var(--oxblood); flex-shrink: 0; }
+    .faq-panel { padding: 0 4px 18px; color: var(--muted); max-width: 66ch; font-size: 0.96rem; }
+
+    /* 10-11. Visit, Form, Footer & Motion */
+    .visit-grid { display: grid; gap: 28px; margin-top: 22px; }
+    .map-card, .form-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; padding: 22px; }
+    .form-lead { color: var(--muted); font-size: 0.92rem; margin: 6px 0 16px; }
+    .map-svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; margin: 14px 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px; font-family: var(--body); font-size: 0.96rem;
+      color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 3px;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .ticket-confirm { padding: 22px; background: var(--paper); border: 2px dashed var(--oxblood); border-radius: 3px; transform: rotate(-0.6deg); }
+    .ticket-stamp {
+      display: inline-block; padding: 3px 9px; border: 1.5px solid var(--oxblood); color: var(--oxblood);
+      font-family: var(--display); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 10px;
+    }
+    .confirm-title { font-size: 1.35rem; margin-bottom: 8px; }
+    .confirm-detail { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .form-status { margin-bottom: 14px; padding: 10px 12px; border-radius: 3px; font-size: 0.9rem; border: 1.5px solid var(--oxblood); color: var(--oxblood); background: #FBF1F0; }
+    .btn-sm { min-height: 38px; padding: 7px 12px; font-size: 0.85rem; }
+    .site-footer { border-top: 2px solid var(--ink); background: var(--paper-deep); padding: 36px 0; font-size: 0.92rem; }
+    .footer-grid { display: grid; gap: 20px; }
+    .footer-brand { margin-bottom: 8px; }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 420ms ease, transform 420ms ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (min-width: 768px) {
+      .nav-links, .nav-actions { display: flex; }
+      .nav-toggle, .mobile-drawer { display: none !important; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+      .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-box { grid-template-columns: 1.5fr 0.9fr; align-items: start; }
+      .story-side { border-top: 0; border-left: 1px dashed var(--rule); padding-top: 0; padding-left: 22px; }
+      .callout-row, .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">OTTO'S BENCH</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+15035550194" class="nav-phone num">(503) 555-0194</a>
+        <a href="#visit" class="btn btn-primary">Drop something off</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a href="#faq">FAQ</a>
+      <a href="tel:+15035550194" class="num">(503) 555-0194</a>
+      <a href="#visit" class="btn btn-primary">Drop something off</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">908 NE Alberta St, Portland OR · Est. 1974</p>
+          <h1 class="hero-title">Good boots don't belong in the landfill.</h1>
+          <p class="hero-sub">A one-room shoe repair shop that will resole your father's boots, cut you a key while you wait, and fix the zipper on a suitcase you were about to throw out.</p>
+          <div class="hero-ctas">
+            <a href="#services" class="btn btn-primary">See the price list</a>
+            <a href="tel:+15035550194" class="btn btn-ghost">Call the bench</a>
+          </div>
+          <p class="hero-note">Green door, no sign. Walk-ins for keys, drop-off for repairs. No appointments.</p>
+        </div>
+
+        <div class="spike-stage" aria-label="Illustration of the 1974 brass ticket spike with stamped paper tickets">
+          <svg class="spike-svg" viewBox="0 0 360 320" role="img" aria-label="Brass ticket spike bolted to the counter holding stamped paper repair tickets">
+            <defs>
+              <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8A5E14" />
+                <stop offset="45%" stop-color="#E4C178" />
+                <stop offset="100%" stop-color="#9A6B19" />
+              </linearGradient>
+              <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#765338" />
+                <stop offset="100%" stop-color="#4A3321" />
+              </linearGradient>
+            </defs>
+            <!-- Bench counter -->
+            <rect x="20" y="276" width="320" height="28" rx="2" fill="url(#woodGrad)" stroke="#1E1916" stroke-width="2" />
+            <!-- Brass base bolted to counter -->
+            <ellipse cx="180" cy="276" rx="58" ry="11" fill="url(#brassGrad)" stroke="#1E1916" stroke-width="2" />
+            <circle cx="138" cy="276" r="3.5" fill="#4A3321" />
+            <circle cx="222" cy="276" r="3.5" fill="#4A3321" />
+            <!-- Lower brass rod -->
+            <rect x="176" y="230" width="8" height="44" fill="url(#brassGrad)" stroke="#1E1916" stroke-width="1.5" />
+            <!-- Ticket 1 -->
+            <g transform="translate(180 226) rotate(-4)">
+              <rect x="-92" y="-28" width="184" height="54" rx="2" fill="#E9DEC8" stroke="#1E1916" stroke-width="1.6" />
+              <text x="-76" y="-5" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#631B1C">#0268 · RESOLE</text>
+              <text x="-76" y="14" font-family="Inter, sans-serif" font-size="11" fill="#1E1916">Dad's Red Wings · Thu</text>
+              <circle cx="0" cy="0" r="4.5" fill="#221D1A" />
+            </g>
+            <!-- Ticket 2 -->
+            <g transform="translate(180 176) rotate(3)">
+              <rect x="-90" y="-27" width="180" height="52" rx="2" fill="#F2E9D7" stroke="#1E1916" stroke-width="1.6" />
+              <text x="-74" y="-4" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#631B1C">#0269 · ZIPPER</text>
+              <text x="-74" y="14" font-family="Inter, sans-serif" font-size="11" fill="#1E1916">Canvas duffel · Marcus</text>
+              <circle cx="0" cy="0" r="4.5" fill="#221D1A" />
+            </g>
+            <!-- Ticket 3 -->
+            <g transform="translate(180 124) rotate(-2)">
+              <rect x="-88" y="-26" width="176" height="50" rx="2" fill="#FBF7EF" stroke="#1E1916" stroke-width="1.6" />
+              <text x="-72" y="-3" font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="800" fill="#631B1C">#0270 · HEELS</text>
+              <text x="-72" y="15" font-family="Inter, sans-serif" font-size="11" fill="#1E1916">Left corner · 2 days</text>
+              <circle cx="0" cy="0" r="4.5" fill="#221D1A" />
+            </g>
+            <!-- Upper spike tip -->
+            <polygon points="176,124 184,124 180,34" fill="url(#brassGrad)" stroke="#1E1916" stroke-width="1.5" />
+            <circle cx="180" cy="34" r="3" fill="#DFBA74" stroke="#1E1916" stroke-width="1.2" />
+            <!-- Stamp -->
+            <g transform="translate(274 56) rotate(9)">
+              <rect x="-46" y="-14" width="92" height="28" rx="2" fill="none" stroke="#631B1C" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="11" font-weight="800" fill="#631B1C">SPIKED 1974</text>
+            </g>
+          </svg>
+          <div class="spike-caption">
+            <span>Brass ticket spike, bolted down 1974</span>
+            <span class="num">Next stub: #0271</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Shop facts">
+      <div class="wrap trust-grid">
+        <div>
+          <div class="trust-val num">1974</div>
+          <div class="trust-lbl">Year the brass spike was bolted to the counter</div>
+        </div>
+        <div>
+          <div class="trust-val num">$4.50 keys</div>
+          <div class="trust-lbl">Brass or nickel, cut while you wait</div>
+        </div>
+        <div>
+          <div class="trust-val num">4 in 10 jobs</div>
+          <div class="trust-lbl">Fixing boots or bags a parent owned</div>
+        </div>
+        <div>
+          <div class="trust-val num">6-day turnaround</div>
+          <div class="trust-lbl">Typical bench time on luggage zippers</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section reveal">
+      <div class="wrap">
+        <p class="kicker">The bench board</p>
+        <div class="board">
+          <div class="board-head">
+            <h2>Services &amp; Posted Prices</h2>
+            <span class="board-sub">No surprises. Otto tells you what the shoe is made of before he starts.</span>
+          </div>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-row">
+                <span class="menu-name">Full resole</span>
+                <span class="menu-dots" aria-hidden="true"></span>
+                <span class="menu-price num">$68</span>
+              </div>
+              <p class="menu-meta"><span class="menu-turn">Ready Thursday</span> — New sole cut and stitched to the original welt, not glued. Otto will tell you what the shoe is made of before he starts.</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-row">
+                <span class="menu-name">Heel replacement</span>
+                <span class="menu-dots" aria-hidden="true"></span>
+                <span class="menu-price num">$31</span>
+              </div>
+              <p class="menu-meta"><span class="menu-turn">Ready in 2 days</span> — The worn corner only, matched to the other heel, no visible seam.</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-row">
+                <span class="menu-name">Key cutting</span>
+                <span class="menu-dots" aria-hidden="true"></span>
+                <span class="menu-price num">$4.50</span>
+              </div>
+              <p class="menu-meta"><span class="menu-turn">While you wait</span> — Brass or nickel. Two keys minimum. Bring the original, not a copy of a copy.</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-row">
+                <span class="menu-name">Luggage zipper replacement</span>
+                <span class="menu-dots" aria-hidden="true"></span>
+                <span class="menu-price num">$74</span>
+              </div>
+              <p class="menu-meta"><span class="menu-turn">5–7 days</span> — Slider and tape both replaced, colour matched where possible.</p>
+            </li>
+            <li class="menu-item">
+              <div class="menu-row">
+                <span class="menu-name">Stitch repair on leather bags</span>
+                <span class="menu-dots" aria-hidden="true"></span>
+                <span class="menu-price num">$22</span>
+              </div>
+              <p class="menu-meta"><span class="menu-turn">Ready next day</span> — Handles, straps, torn seams. No full rebuilds.</p>
+            </li>
+          </ul>
+
+          <div class="chip-picker">
+            <p class="menu-meta">Tap what you're bringing in:</p>
+            <div class="chip-row" role="group" aria-label="Service selector">
+              <button type="button" class="chip" data-service="Full resole" data-price="$68" data-turn="ready Thursday" aria-pressed="true">Full resole</button>
+              <button type="button" class="chip" data-service="Heel replacement" data-price="$31" data-turn="ready in 2 days" aria-pressed="false">Heel replacement</button>
+              <button type="button" class="chip" data-service="Key cutting" data-price="$4.50" data-turn="while you wait" aria-pressed="false">Key cutting</button>
+              <button type="button" class="chip" data-service="Luggage zipper replacement" data-price="$74" data-turn="ready in 5–7 days" aria-pressed="false">Luggage zipper</button>
+              <button type="button" class="chip" data-service="Stitch repair on leather bags" data-price="$22" data-turn="ready next day" aria-pressed="false">Leather bag stitch</button>
+            </div>
+            <p class="chip-summary num" id="chip-summary" aria-live="polite">You picked: Full resole — $68 — ready Thursday</p>
+          </div>
+          <p class="board-foot">Sneaker resoles: no. Most people discover the key machine by accident while dropping off boots.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 class="section-title">No booking app. Just the counter.</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01 · HAND IT OVER</div>
+            <h3>Walk through the green door</h3>
+            <p>Keys get cut while you stand there. Boots and suitcases stay on the bench. No appointments, no online booking—you bring it in.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02 · GET A PAPER TICKET</div>
+            <h3>Half goes on the brass spike</h3>
+            <p>Otto stamps a numbered stub for your pocket and skewers the top half onto the brass spike bolted to the counter since 1974.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03 · PICK IT UP THURSDAY</div>
+            <h3>And bring them back Saturdays</h3>
+            <p>Pick up your boots on Thursday (or your bench day). Anything we resoled gets free re-polish for life—any Saturday, ten minutes, costs nothing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="wrap">
+        <p class="kicker">Why this shop</p>
+        <h2 class="section-title">Four things we actually stand behind</h2>
+        <div class="why-grid">
+          <article class="why-card">
+            <h3>Stitched to the welt, never glued</h3>
+            <p>We cut a fresh sole and stitch it right into your shoe's original welt. Four in ten repairs here are boots inherited from a parent, and glue doesn't keep them in the family.</p>
+          </article>
+          <article class="why-card">
+            <h3>Free re-polish for life</h3>
+            <p>Once we resole a pair, bring them back any Saturday morning. It takes ten minutes at the buffer and costs zero dollars for as long as you own them.</p>
+          </article>
+          <article class="why-card">
+            <h3>Dessa on keys, Marcus on zippers</h3>
+            <p>Dessa, 29, runs the key machine and can tell a cut is off by the sound of the brass wheel. Marcus, 44, replaces every suitcase zipper and has never once been late.</p>
+          </article>
+          <article class="why-card refusal">
+            <h3>Why we refuse sneaker resoles</h3>
+            <p>"I can't beat the factory glue and I won't pretend to. Buy new ones and come back when you have something worth keeping."</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="wrap">
+        <div class="story-box">
+          <div>
+            <p class="kicker">From the bench</p>
+            <h2 class="section-title">Forty years on one spike</h2>
+            <p class="story-quote">"I spent twelve years as a patternmaker in a boot factory before I bought this room. Every repair I've taken since 1974 goes onto that brass spike on the counter, and I haven't thrown out a single stub yet. You can tell a lot about a block by what people refuse to throw away—mostly their dad's work boots and a suitcase that survived three moves."</p>
+            <p class="story-sign">— Otto Brandt, 68</p>
+          </div>
+          <aside class="story-side">
+            <p><strong>The other Otto:</strong> Our shop cat is also named Otto. He is completely deaf, sleeps on the leather scrap bin beside the press, and answers to nothing—including his own name.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="section reveal">
+      <div class="wrap">
+        <p class="kicker">Turnaround &amp; hours</p>
+        <h2 class="section-title">When the lights are on and when your shoes come home</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Work at the bench</th>
+                <th>Posted price</th>
+                <th>Turnaround</th>
+                <th>Bench notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Full resole</td>
+                <td class="num">$68</td>
+                <td>Thursday</td>
+                <td>Stitched to original welt; free Saturday re-polish</td>
+              </tr>
+              <tr>
+                <td>Heel replacement</td>
+                <td class="num">$31</td>
+                <td>2 days</td>
+                <td>Worn corner matched, no visible seam</td>
+              </tr>
+              <tr>
+                <td>Key cutting</td>
+                <td class="num">$4.50</td>
+                <td>While you wait</td>
+                <td>Two keys minimum; originals only</td>
+              </tr>
+              <tr>
+                <td>Luggage zipper replacement</td>
+                <td class="num">$74</td>
+                <td>5–7 days</td>
+                <td>Marcus replaces both slider and tape</td>
+              </tr>
+              <tr>
+                <td>Leather bag stitch repair</td>
+                <td class="num">$22</td>
+                <td>Next day</td>
+                <td>Handles, straps, torn seams; no full rebuilds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-row">
+          <div class="rule-note">
+            <strong>Hours &amp; August closure:</strong> Open Tue–Sat, <span class="num">7:52 AM</span> until the last ticket is done (Otto's bus gets in at <span class="num">7:49</span>). Closed Sunday, Monday, and the entire month of August.
+          </div>
+          <div class="rule-note">
+            <strong>Friday rule:</strong> No rush jobs on Fridays. None. Don't ask Dessa, she'll say no faster than Otto will.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section reveal">
+      <div class="wrap">
+        <p class="kicker">Questions at the counter</p>
+        <h2 class="section-title">Before you lug a suitcase down Alberta</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-1">
+              <span>Can I pay extra for a rush job?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-1" hidden>Tuesday through Thursday, sometimes—if the stitch machine isn't backed up. On Fridays, never. No rush jobs on Fridays. None. Don't ask Dessa, she'll say no faster than Otto will.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-2">
+              <span>Do you resole running shoes or sneakers?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-2" hidden>No. As Otto puts it: "I can't beat the factory glue and I won't pretend to. Buy new ones and come back when you have something worth keeping."</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-3">
+              <span>Do you take cards?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-3" hidden>Yes—chip, tap, and cash. Keys are $4.50 each (two-key minimum), so bringing a ten-dollar bill saves us both the card machine dance.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-4">
+              <span>What if I lose my paper ticket?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-4" hidden>The matching top half never leaves the 1974 brass spike. Tell us your name, what kind of boots or bag you dropped off, and show an ID so we don't hand your grandfather's Aldens to a stranger.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-5">
+              <span>What happens to unclaimed repairs after 90 days?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-5" hidden>We call the number on the stub three times over three weeks. After 90 days they move to the back shelf behind Marcus's zipper spools; after six months we donate wearable pairs to folks who need dry feet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section reveal">
+      <div class="wrap">
+        <p class="kicker">Visit the room</p>
+        <h2 class="section-title">Bring it to 908 NE Alberta St</h2>
+        <div class="visit-grid">
+          <div class="map-card">
+            <h3>908 NE Alberta St, Portland OR</h3>
+            <p>Green door, no sign. Tue–Sat, <span class="num">7:52 AM</span> until the last ticket is done. Closed Sun, Mon &amp; all of August.</p>
+            <svg class="map-svg" viewBox="0 0 420 230" role="img" aria-label="Block map showing 908 NE Alberta St between NE 9th and NE 10th Ave">
+              <rect width="420" height="230" fill="#EAE1D0" />
+              <!-- Streets -->
+              <rect x="0" y="96" width="420" height="36" fill="#D5CBB7" />
+              <rect x="64" y="0" width="28" height="230" fill="#D5CBB7" />
+              <rect x="316" y="0" width="28" height="230" fill="#D5CBB7" />
+              <line x1="0" y1="114" x2="420" y2="114" stroke="#F5EFE4" stroke-width="2" stroke-dasharray="7 6" />
+              <!-- Street labels -->
+              <text x="195" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1E1916">NE ALBERTA ST</text>
+              <text x="78" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5B5048" transform="rotate(-90 78 42)">NE 9TH</text>
+              <text x="330" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5B5048" transform="rotate(-90 330 42)">NE 10TH</text>
+              <!-- Bus stop -->
+              <rect x="108" y="138" width="62" height="20" rx="2" fill="#FBF7EF" stroke="#1E1916" stroke-width="1.2" />
+              <text x="139" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#1E1916">7:49 BUS</text>
+              <!-- Shop marker -->
+              <rect x="168" y="44" width="84" height="44" rx="2" fill="#2A4D38" stroke="#1E1916" stroke-width="2" />
+              <text x="210" y="63" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="11" font-weight="800" fill="#FBF7EF">GREEN DOOR</text>
+              <text x="210" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#DFBA74">(NO SIGN)</text>
+              <circle cx="210" cy="96" r="5" fill="#631B1C" stroke="#FBF7EF" stroke-width="1.5" />
+            </svg>
+            <p class="num"><strong>Bench phone:</strong> <a href="tel:+15035550194">(503) 555-0194</a></p>
+          </div>
+
+          <div class="form-card">
+            <h3>Leave a drop-off note for the spike</h3>
+            <p class="form-lead">We don't book appointments online—bring your boots in person. Leave your details here and we'll log your ticket straight into Otto's Google Sheet.</p>
+
+            <div id="form-status" class="form-status" hidden aria-live="polite"></div>
+
+            <form id="dropoff-form">
+              <div class="field">
+                <label for="cust-name">Your name</label>
+                <input id="cust-name" name="name" type="text" required placeholder="e.g. Nora Lindqvist" />
+              </div>
+              <div class="field">
+                <label for="cust-email">Email address</label>
+                <input id="cust-email" name="email" type="email" required placeholder="nora@example.com" />
+              </div>
+              <div class="field">
+                <label for="cust-phone">Phone number</label>
+                <input id="cust-phone" name="phone" type="tel" required placeholder="(503) 555-0142" />
+              </div>
+              <div class="field">
+                <label for="cust-service">What's hitting the bench?</label>
+                <select id="cust-service" name="service">
+                  <option value="Full resole">Full resole — $68 (Thursday)</option>
+                  <option value="Heel replacement">Heel replacement — $31 (2 days)</option>
+                  <option value="Key cutting">Key cutting — $4.50 (while you wait)</option>
+                  <option value="Luggage zipper replacement">Luggage zipper replacement — $74 (5–7 days)</option>
+                  <option value="Stitch repair on leather bags">Stitch repair on leather bags — $22 (next day)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cust-note">What are we looking at?</label>
+                <textarea id="cust-note" name="note" required placeholder="Dad's brown leather work boots, heel wearing down on the right side."></textarea>
+              </div>
+              <button type="submit" id="dropoff-submit" class="btn btn-primary btn-full">Pin note to the bench</button>
+            </form>
+
+            <div class="ticket-confirm" id="ticket-confirm" hidden aria-live="polite">
+              <span class="ticket-stamp">COUNTER STUB · 1974 SPIKE</span>
+              <h4 id="confirm-title" class="confirm-title">Ticket #0271. Otto will call you Thursday.</h4>
+              <p id="confirm-detail" class="confirm-detail"></p>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-form">Write another note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand footer-brand">OTTO'S BENCH</div>
+        <p>Otto Brandt at the bench. Otto the deaf cat asleep on the leather scrap bin, answering to nothing.</p>
+      </div>
+      <div>
+        <p><strong>908 NE Alberta St, Portland OR</strong></p>
+        <p class="num"><a href="tel:+15035550194">(503) 555-0194</a></p>
+        <p>Tue–Sat, <span class="num">7:52 AM</span> – last ticket</p>
+      </div>
+      <div>
+        <p>Look for the green door with no sign. If you find a sign out front, you walked past us—turn around before you hit 10th.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx0XfUbf6wB89Zy7rU0NdaTJFAId9Zd6pCFoffhKKAtFjVmmGT2FLS-5M5Jm9WT9m5p/exec';
+      let ticketCounter = 271;
+
+      const toggle = document.getElementById('nav-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const open = drawer.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+            drawer.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+        });
+      }
+
+      const chips = document.querySelectorAll('.chip');
+      const summary = document.getElementById('chip-summary');
+      const serviceSelect = document.getElementById('cust-service');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+          chip.setAttribute('aria-pressed', 'true');
+          const name = chip.dataset.service;
+          const price = chip.dataset.price;
+          const turn = chip.dataset.turn;
+          if (summary) {
+            summary.textContent = 'You picked: ' + name + ' — ' + price + ' — ' + turn;
+          }
+          if (serviceSelect && name) {
+            serviceSelect.value = name;
+          }
+        });
+      });
+
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const icon = btn.querySelector('.faq-icon');
+          if (icon) icon.textContent = expanded ? '+' : '−';
+          if (panel) panel.hidden = expanded;
+        });
+      });
+
+      const form = document.getElementById('dropoff-form');
+      const submitBtn = document.getElementById('dropoff-submit');
+      const statusBox = document.getElementById('form-status');
+      const confirmBox = document.getElementById('ticket-confirm');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmDetail = document.getElementById('confirm-detail');
+      const resetBtn = document.getElementById('reset-form');
+
+      function getTurnaround(service) {
+        switch (service) {
+          case 'Full resole': return 'Thursday';
+          case 'Heel replacement': return 'in 2 days';
+          case 'Key cutting': return 'while you wait';
+          case 'Luggage zipper replacement': return 'in 5–7 days';
+          case 'Stitch repair on leather bags': return 'next day';
+          default: return 'Thursday';
+        }
+      }
+
+      if (form && confirmBox && confirmDetail) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (statusBox) {
+            statusBox.hidden = true;
+            statusBox.textContent = '';
+          }
+
+          const name = document.getElementById('cust-name').value.trim();
+          const email = document.getElementById('cust-email').value.trim();
+          const phone = document.getElementById('cust-phone').value.trim();
+          const service = serviceSelect ? serviceSelect.value : 'Full resole';
+          const note = document.getElementById('cust-note').value.trim();
+
+          const ticketNum = '#' + String(ticketCounter).padStart(4, '0');
+          const turnaround = getTurnaround(service);
+          const message = '[' + ticketNum + '] ' + service + ' (' + turnaround + ') | Phone: ' + phone + ' | ' + note;
+
+          const body = new URLSearchParams();
+          body.append('name', name);
+          body.append('email', email);
+          body.append('message', message);
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending to Otto\'s Google Sheet...';
+          }
+
+          try {
+            const res = await fetch(GOOGLE_SHEETS_URL, {
+              method: 'POST',
+              body: body,
+              redirect: 'follow'
+            });
+            if (!res.ok) {
+              throw new Error('Sheet endpoint returned status ' + res.status + '.');
+            }
+            const data = await res.json();
+            if (data && data.status === 'error') {
+              throw new Error(data.message || 'Could not save to Sheet1.');
+            }
+
+            ticketCounter += 1;
+            if (confirmTitle) {
+              confirmTitle.textContent = 'Ticket ' + ticketNum + '. Otto will call you ' + turnaround + '.';
+            }
+            confirmDetail.textContent = 'Added to Otto\'s Google Sheet for ' + name + ' (' + service + '). Bring it through the green door at 908 NE Alberta St.';
+            form.hidden = true;
+            confirmBox.hidden = false;
+          } catch (err) {
+            if (statusBox) {
+              statusBox.textContent = 'Could not save to Google Sheets: ' + (err && err.message ? err.message : 'Network error. Please try again.');
+              statusBox.hidden = false;
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Pin note to the bench';
+            }
+          }
+        });
+      }
+
+      if (resetBtn && form && confirmBox) {
+        resetBtn.addEventListener('click', function () {
+          form.reset();
+          if (statusBox) {
+            statusBox.hidden = true;
+            statusBox.textContent = '';
+          }
+          confirmBox.hidden = true;
+          form.hidden = false;
+        });
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>
